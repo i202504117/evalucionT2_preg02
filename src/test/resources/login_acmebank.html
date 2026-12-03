@@ -82,6 +82,11 @@
                 msg.className = "mensaje error";
                 msg.textContent = "Credenciales inválidas";
             }
+            if (user === "" || pass === "") {
+                msg.className = "mensaje error";
+                msg.textContent = "Todos los campos son obligatorios";
+             return;
+            }
         }
     </script>
 </head>
