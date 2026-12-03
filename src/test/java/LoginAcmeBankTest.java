@@ -50,4 +50,13 @@ public class LoginAcmeBankTest {
         WebElement mensajeElemento = driver.findElement(By.id("mensaje"));
         assertEquals("Bienvenido, admin", mensajeElemento.getText().trim());
     }
+    @Test
+    void escenario2_credencialesInvalidas() {
+        driver.findElement(By.id("username")).sendKeys("usuario_falso");
+        driver.findElement(By.id("password")).sendKeys("clave_mala");
+        driver.findElement(By.id("loginBtn")).click();
+
+        WebElement mensajeElemento = driver.findElement(By.id("mensaje"));
+        assertEquals("Credenciales inválidas", mensajeElemento.getText().trim());
+    }
 }
