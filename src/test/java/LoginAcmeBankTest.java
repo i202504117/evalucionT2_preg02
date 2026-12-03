@@ -35,12 +35,6 @@ public class LoginAcmeBankTest {
     void verificarCargaPaginaLogin() {
     }
 
-    @AfterEach
-    void cerrarNavegador() {
-        if (driver != null) {
-            driver.quit();
-        }
-    }
     @Test
     void escenario1_loginExitoso() {
         driver.findElement(By.id("username")).sendKeys("admin");
@@ -67,5 +61,11 @@ public class LoginAcmeBankTest {
 
         WebElement mensajeElemento = driver.findElement(By.id("mensaje"));
         assertEquals("Todos los campos son obligatorios", mensajeElemento.getText().trim());
+    }
+    @AfterEach
+    void cerrarNavegador() {
+        if (driver != null) {
+            driver.quit();
+        }
     }
 }
